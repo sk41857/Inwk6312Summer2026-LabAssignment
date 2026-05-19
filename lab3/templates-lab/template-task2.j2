@@ -1,0 +1,19 @@
+interface {{ interface.name }}
+description {{ interface.description }}
+{%- if interface.uplink %}
+switchport mode trunk
+{% else %}
+switchport access vlan {{ interface.vlan }}
+switchport mode access
+{% endif %}
+
+
+from jinja2 import Environment, FileSystemLoader
+ENV = Environment(loader=FileSystemLoader('.'))
+template = ENV.get_template("template-task2.j2")
+class NetworkInterface(object):
+def __init__(self, name, description, vlan, uplink=False):
+self.name = name
+self.description = description
+self.vlan = vlan
+self.uplink = uplink
